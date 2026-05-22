@@ -1,0 +1,18 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Dashboard - Django Auth{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align: center;">
+    <h2>Dashboard</h2>
+    <div style="margin: 2rem 0;">
+        <p style="font-size: 1.2rem; color: #f8fafc;">Hello, <strong>{{ user.username }}</strong>!</p>
+        <p style="color: #cbd5e1; margin-top: 0.5rem;">You are successfully logged in.</p>
+    </div>
+    
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: #ef4444;">Log Out</button>
+    </form>
+</div>
+{% endblock %}
